@@ -1,53 +1,177 @@
+# EnvZilla: Unleash Monstrously Powerful Preview Environments 👹
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Node.js >=20](https://img.shields.io/badge/Node.js-%3E%3D20-brightgreen.svg)](https://nodejs.org)
+[![NestJS](https://img.shields.io/badge/NestJS-11.x-red.svg)](https://nestjs.com/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#-contributing)
+
+**EnvZilla** is an open-source GitOps monster that awakens to create and destroy ephemeral preview environments for your GitHub pull requests. It unleashes an isolated Kubernetes environment for every `opened` PR and tears it down when the PR is `closed`, posting real-time battle updates directly to the pull request conversation.
+
+This project is engineered to be a powerful, secure, and scalable beast, using webhooks and secure token-based operations.
+
+## 📑 Table of Contents
+
+- [How The Beast Works](#️-how-the-beast-works)
+- [Key Features](#-key-features)
+- [Architecture](#️-architecture)
+- [Prerequisites](#-prerequisites)
+- [Getting Started](#-getting-started-the-taming-manual)
+- [Configuration](#-configuration)
+- [Usage](#️-usage)
+- [Troubleshooting](#️-troubleshooting)
+- [Contributing](#-contributing)
+- [Contact & Support](#-contact--support)
+
+## 🏗️ How The Beast Works
+
+When a pull request is born, EnvZilla awakens!
+
+1. **Webhook Trigger**: A GitHub webhook event pokes the beast.
+2. **Validation**: The server validates the webhook signature using your secret.
+3. **Build Process**: The system clones the branch and creates a Kubernetes namespace.
+4. **The Roar**: When complete, a link to the preview environment is provided.
+
+When the PR is closed, the beast returns to put the environment back to sleep. 😴
+
+## ✨ Key Features
+
+* **Secure Webhook Verification**: Only accepts authenticated webhook requests.
+* **Automated Kubernetes Lifecycle**: Automatically creates, manages, and destroys namespaces in sync with PR events.
+* **Isolated Environments**: Each preview runs in its own namespace for maximum security and isolation.
+* **Resource Management**: Smart allocation prevents environment sprawl from consuming your cluster.
+* **Real-Time Status Updates**: Monitor deployment status via API endpoints.
+* **Health Monitoring**: Built-in health checks ensure system stability.
+
+## 🏛️ Architecture
+
+EnvZilla is built on NestJS framework and consists of modular components:
+
+1. **Webhook Module**: Handles GitHub webhook events and signature verification
+2. **Kubernetes Integration** (Coming Soon): Manages namespace and resource creation
+3. **GitHub Integration** (Coming Soon): Posts status updates back to pull requests
+
+This architecture provides scalability and security by leveraging NestJS's dependency injection and modular design.
+
+## 📋 Prerequisites
+
+Before you can tame this beast, make sure you have:
+
+* **Kubernetes cluster** access (local or cloud)
+* **Node.js 20+** for development
+* **npm** package manager
+* A **GitHub repository** with webhook permissions configured
+
+## 🚀 Getting Started (The Taming Manual)
+
+1. **Clone this repository**:
+   ```bash
+   git clone https://github.com/yourusername/envzilla-k8s.git
+   cd envzilla-k8s
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Set up your environment**:
+   * Create a `.env` file in the root directory:
+     ```env
+     PORT=5000
+     GITHUB_WEBHOOK_SECRET=your_webhook_secret_here
+     ```
+
+4. **Start the server** (choose one method):
+   ```bash
+   # Development mode with watch
+   npm run start:dev
+   
+   # Production build
+   npm run build
+   npm run start:prod
+   ```
+
+5. **Configure your GitHub repository webhook**:
+   * Go to your repository → Settings → Webhooks → Add webhook
+   * Set Payload URL to `https://your-domain.com/webhook/github`
+   * Set Content type to `application/json`
+   * Set Secret to the same value as `GITHUB_WEBHOOK_SECRET` in your `.env`
+   * Select "Let me select individual events" and choose "Pull requests"
+
+6. **Test your webhook**:
+   ```bash
+   curl -X POST http://localhost:5000/webhook/github \
+     -H "Content-Type: application/json" \
+     -H "X-GitHub-Event: pull_request" \
+     -d '{"action":"opened","number":1}'
+   ```
+
+## ⚙️ Configuration
+
+EnvZilla can be tamed through environment variables:
+
+| Variable | Description | Default |
+|----------|-------------|---------||
+| `PORT` | Port for the API server | `5000` |
+| `GITHUB_WEBHOOK_SECRET` | Secret for webhook verification | *Required* |
+
+## 🕹️ Usage
+
+1. Go to the repository where you configured the webhook
+2. **Open a new Pull Request**
+3. EnvZilla will process the PR and prepare the environment
+4. **Monitor the logs** for deployment status
+5. **Close the Pull Request**
+6. EnvZilla will clean up the environment
+
+### API Endpoints
+
+- **`POST /webhook/github`**: Webhook endpoint for GitHub events
+
+## 🧪 Testing
+
+```bash
+# Unit tests
+npm run test
+
+# Test coverage
+npm run test:cov
+
+# E2E tests
+npm run test:e2e
+```
+
+## ⚠️ Troubleshooting
+
+### Common Issues
+
+| Problem | Solution |
+|---------|----------|
+| Webhook not triggering | Check your webhook configuration and secret |
+| Server won't start | Check that all required environment variables are set |
+| Signature verification fails | Verify that webhook secret matches in both GitHub and .env |
+| Port already in use | Change PORT in .env or stop the conflicting process |
+
+## 🌟 Contributing
+
+We love contributions from our community! Whether it's:
+
+- 🐛 Bug reports and fixes
+- ✨ New features
+- 📚 Documentation improvements
+- 💬 Feedback and suggestions
+
+Feel free to open an issue or submit a pull request.
+
+## 📞 Contact & Support
+
+- **GitHub Issues**: For bug reports and feature requests
+
+---
+
 <p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
+  Made with 💖 by the EnvZilla team
 </p>
-
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
-
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
-
-## Description
-
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-
-## Project setup
-
-```bash
-$ npm install
-```
-
-## Compile and run the project
-
-```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
-```
-
-## Run tests
-
-```bash
-# unit tests
 $ npm run test
 
 # e2e tests

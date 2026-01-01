@@ -11,6 +11,7 @@ pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
+envzilla.2026-01-01.private-key.pem
 
 # OS
 .DS_Store
